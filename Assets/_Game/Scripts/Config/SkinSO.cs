@@ -13,8 +13,6 @@ namespace AirlinePop.SingleLine.Unity
         [Tooltip("Saved with the player's profile, so it must not change once it has shipped.")]
         [SerializeField] private string id = "default";
 
-        [SerializeField] private string displayName = "Default";
-
         [Tooltip("Price in coins. GDD 8.1: 1,000 for a common look, 3,000 for a rare one.")]
         [SerializeField, Min(0)] private int price;
 

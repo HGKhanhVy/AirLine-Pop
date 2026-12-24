@@ -108,7 +108,7 @@ namespace AirlinePop.SingleLine.Unity.EditorTools
             label.fontSize = size;
             label.color = isOutlined ? TextCream : TextBrown;
             label.alignment = TextAlignmentOptions.Center;
-            label.enableWordWrapping = false;
+            label.textWrappingMode = TextWrappingModes.NoWrap;
             label.raycastTarget = false;
             return label;
         }

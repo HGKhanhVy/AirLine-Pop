@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: SkinAurora
   m_EditorClassIdentifier: 
   id: starter
-  displayName: Aurora
   price: 1200
   isSoldInShop: 1
   isOwnedByDefault: 0

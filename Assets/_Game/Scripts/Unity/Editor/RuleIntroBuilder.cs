@@ -44,7 +44,7 @@ namespace AirlinePop.SingleLine.Unity.EditorTools
             UiBuilder.Place(title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -330f), new Vector2(700f, 110f));
 
             TMP_Text body = UiBuilder.Label("Body", card, string.Empty, 46f, false);
-            body.enableWordWrapping = true;
+            body.textWrappingMode = TextWrappingModes.Normal;
             body.enableAutoSizing = true;
             body.fontSizeMin = 32f;
             body.fontSizeMax = 46f;

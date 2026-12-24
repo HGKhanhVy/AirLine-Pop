@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: SkinSunset
   m_EditorClassIdentifier: 
   id: sunset
-  displayName: Sunset
   price: 900
   isSoldInShop: 1
   isOwnedByDefault: 0

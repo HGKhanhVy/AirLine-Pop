@@ -195,7 +195,7 @@ namespace AirlinePop.SingleLine.Unity.EditorTools
             TMP_Text line = UiBuilder.Label("Line", bubble.transform, LocalizationTable.English(TipKeys[0]), 50f, false);
             UiBuilder.Place(line.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, 30f), new Vector2(780f, 170f));
             line.rectTransform.pivot = new Vector2(0.5f, 0.5f);
-            line.enableWordWrapping = true;
+            line.textWrappingMode = TextWrappingModes.Normal;
             line.enableAutoSizing = true;
             line.fontSizeMin = 32f;
             line.fontSizeMax = 50f;

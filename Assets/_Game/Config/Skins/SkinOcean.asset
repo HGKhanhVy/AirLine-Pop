@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: SkinOcean
   m_EditorClassIdentifier: 
   id: ocean
-  displayName: Ocean
   price: 600
   isSoldInShop: 1
   isOwnedByDefault: 0

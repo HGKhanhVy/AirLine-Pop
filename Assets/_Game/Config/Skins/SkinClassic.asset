@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: SkinClassic
   m_EditorClassIdentifier: 
   id: default
-  displayName: Classic
   price: 0
   isSoldInShop: 0
   isOwnedByDefault: 1

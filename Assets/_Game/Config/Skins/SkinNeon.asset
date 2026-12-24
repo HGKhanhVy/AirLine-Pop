@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: SkinNeon
   m_EditorClassIdentifier: 
   id: neon
-  displayName: Neon
   price: 1500
   isSoldInShop: 1
   isOwnedByDefault: 0
