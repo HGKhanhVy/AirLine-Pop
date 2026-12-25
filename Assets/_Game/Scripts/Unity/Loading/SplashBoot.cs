@@ -47,7 +47,18 @@ namespace AirlinePop.SingleLine.Unity
                 yield break;
             }
 
-            consentPopup.Ask(OpenGame);
+            consentPopup.Ask(AgreedHandler);
+        }
+
+        private void AgreedHandler()
+        {
+            // Ads held back until this answer; on later launches they begin by themselves.
+            if (AdsService.Instance != null)
+            {
+                AdsService.Instance.Begin();
+            }
+
+            OpenGame();
         }
 
         private void OpenGame()

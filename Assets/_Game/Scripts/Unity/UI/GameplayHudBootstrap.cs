@@ -1,3 +1,4 @@
+using AirlinePop.SingleLine.Data;
 using UnityEngine;
 
 namespace AirlinePop.SingleLine.Unity
@@ -17,6 +18,12 @@ namespace AirlinePop.SingleLine.Unity
         [Tooltip("His Majesty the VIP guest, shown on the win card after a VIP flight.")]
         [SerializeField] private CatView vipGuest;
 
+        [Header("Hints and ads")]
+        [SerializeField] private EconomyConfigSO economy;
+        [SerializeField] private HintAllowancePresenter hints;
+        [SerializeField] private WinDoubleOffer doubleOffer;
+        [SerializeField] private BannerAdPresenter banner;
+
         // Start rather than Awake: the app root's services register in their own Awake.
         private void Start()
         {
@@ -28,6 +35,21 @@ namespace AirlinePop.SingleLine.Unity
             portraitStage.InitializeGuest(vipGuest);
             pause.Initialize(settings, navigator);
             win.Initialize(portraitStage, catalog);
+            InitializeAds(profile);
+        }
+
+        /// <summary>Hints are counted with or without ads; the rest needs the ads service running.</summary>
+        private void InitializeAds(PlayerProfile profile)
+        {
+            AdsService ads = AdsService.Instance;
+            IRewardedAds rewarded = ads == null ? null : ads.Rewarded;
+            hints.Initialize(new HintAllowance(new ProfileHintUsageStore(profile), economy.FreeHintsPerDay), new LocalDayClock(), rewarded);
+            doubleOffer.Initialize(rewarded, profile);
+
+            if (ads != null)
+            {
+                banner.Initialize(ads.Banner, ads.FirstBannerLevel);
+            }
         }
 
         private CatView FindCompanion(PlayerProfile profile)
@@ -57,6 +79,15 @@ namespace AirlinePop.SingleLine.Unity
             pause = linkedPause;
             win = linkedWin;
             portraitStage = linkedStage;
+        }
+
+        public void EditorLinkAds(EconomyConfigSO linkedEconomy, HintAllowancePresenter linkedHints, WinDoubleOffer linkedOffer,
+            BannerAdPresenter linkedBanner)
+        {
+            economy = linkedEconomy;
+            hints = linkedHints;
+            doubleOffer = linkedOffer;
+            banner = linkedBanner;
         }
 #endif
     }

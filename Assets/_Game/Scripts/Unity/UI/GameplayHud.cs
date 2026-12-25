@@ -1,3 +1,4 @@
+using System;
 using AirlinePop.SingleLine.Core;
 using TMPro;
 using UnityEngine;
@@ -33,6 +34,9 @@ namespace AirlinePop.SingleLine.Unity
         [Header("Stuck")]
         [SerializeField] private CanvasGroup stuckBanner;
         [SerializeField, Min(0.01f)] private float bannerFadeSpeed = 4f;
+
+        /// <summary>The Hint button was pressed. Whether that earns a hint is not for this screen to say.</summary>
+        public event Action OnHintPressed;
 
         private int levelNumber;
 
@@ -201,7 +205,7 @@ namespace AirlinePop.SingleLine.Unity
 
         private void OnHintClicked()
         {
-            GameplayEvents.RequestHint();
+            OnHintPressed?.Invoke();
         }
 
         private void OnUndoClicked()

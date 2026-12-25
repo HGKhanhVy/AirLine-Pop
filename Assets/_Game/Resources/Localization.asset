@@ -413,9 +413,6 @@ MonoBehaviour:
   - Key: win.stormBonus
     English: "Storm beaten \xB7 +{0} coins"
     Vietnamese: "V\u01B0\u1EE3t b\xE3o \xB7 +{0} xu"
-  - Key: win.themeUnlocked
-    English: "New theme · {0}"
-    Vietnamese: "Giao diện mới · {0}"
   - Key: daily.title
     English: Daily flight
     Vietnamese: "Chuy\u1EBFn bay h\u1EB1ng ng\xE0y"
@@ -476,6 +473,39 @@ MonoBehaviour:
   - Key: hud.hint
     English: Hint
     Vietnamese: "G\u1EE3i \xFD"
+  - Key: ads.badge
+    English: AD
+    Vietnamese: QC
+  - Key: ads.privacy
+    English: Ad privacy choices
+    Vietnamese: "T\xF9y ch\u1ECDn qu\u1EA3ng c\xE1o"
+  - Key: hintOffer.title
+    English: Out of hints
+    Vietnamese: "H\u1EBFt g\u1EE3i \xFD r\u1ED3i"
+  - Key: hintOffer.body
+    English: 'Watch a short ad to get {0} more hints.
+
+      Free hints come back
+      tomorrow.'
+    Vietnamese: "Xem m\u1ED9t qu\u1EA3ng c\xE1o ng\u1EAFn \u0111\u1EC3 nh\u1EADn
+      {0} g\u1EE3i \xFD.\nNg\xE0y mai b\u1EA1n l\u1EA1i c\xF3 g\u1EE3i \xFD mi\u1EC5n
+      ph\xED."
+  - Key: hintOffer.noAd
+    English: 'No ad is ready right now.
+
+      Check your connection and try again
+      soon.'
+    Vietnamese: "Ch\u01B0a c\xF3 qu\u1EA3ng c\xE1o n\xE0o s\u1EB5n s\xE0ng.\nKi\u1EC3m
+      tra m\u1EA1ng r\u1ED3i th\u1EED l\u1EA1i sau nh\xE9."
+  - Key: hintOffer.watch
+    English: Watch ad
+    Vietnamese: "Xem qu\u1EA3ng c\xE1o"
+  - Key: hintOffer.later
+    English: Later
+    Vietnamese: "\u0110\u1EC3 sau"
+  - Key: win.double
+    English: "Watch ad \xB7 Double coins"
+    Vietnamese: "Xem qu\u1EA3ng c\xE1o \xB7 Nh\xE2n \u0111\xF4i xu"
   - Key: hud.stuck
     English: "No way forward \xB7 Drag back or Restart"
     Vietnamese: "H\u1EBFt \u0111\u01B0\u1EDDng r\u1ED3i \xB7 K\xE9o l\xF9i ho\u1EB7c

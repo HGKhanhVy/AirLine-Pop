@@ -6,9 +6,9 @@ using UnityEngine.UI;
 namespace AirlinePop.SingleLine.Unity
 {
     /// <summary>
-    /// Privacy popup (GDD 12.3), asked once before the first launch continues. The game
-    /// shows no ads, so the only answer is agreeing to the policy, which can be read
-    /// from here first.
+    /// Privacy popup (GDD 12.3), asked once before the first launch continues. The only
+    /// answer is agreeing to the policy, which can be read from here first; what ads may use
+    /// is asked by Google's own form, see <see cref="AdConsent"/>.
     /// </summary>
     public sealed class ConsentPopup : MonoBehaviour
     {

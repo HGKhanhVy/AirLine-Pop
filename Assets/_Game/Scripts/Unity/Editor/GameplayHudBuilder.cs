@@ -14,8 +14,8 @@ namespace AirlinePop.SingleLine.Unity.EditorTools
     /// the bottom, plus the pause card and the win card with the companion cat.
     ///
     /// The old HUD is switched off, not deleted, and the old auto-advance after a win is
-    /// switched off because the win card now owns that moment. Ads, store and skip code
-    /// stay in the project for later (they are simply not on this HUD).
+    /// switched off because the win card now owns that moment. What belongs to ads is added
+    /// by <see cref="AdsUiBuilder"/>.
     /// </summary>
     public static class GameplayHudBuilder
     {
@@ -49,6 +49,7 @@ namespace AirlinePop.SingleLine.Unity.EditorTools
             var catalog = AssetDatabase.LoadAssetAtPath<CatCatalogSO>("Assets/_Game/Config/CatCatalog.asset");
 
             GameObject root = BuildHud(catalog);
+            AdsUiBuilder.BuildHud(root);
             PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
             Object.DestroyImmediate(root);
 
@@ -237,7 +238,8 @@ namespace AirlinePop.SingleLine.Unity.EditorTools
             return card.rectTransform;
         }
 
-        private static Button WideButton(string name, Transform parent, string face, string labelKey, float y, bool isPrimary)
+        /// <summary>A card's full-width button. Shared by every screen's popups.</summary>
+        public static Button WideButton(string name, Transform parent, string face, string labelKey, float y, bool isPrimary)
         {
             Vector2 size = isPrimary ? new Vector2(600f, 170f) : new Vector2(600f, 140f);
             Button button = UiBuilder.Button(name, parent, face, size);

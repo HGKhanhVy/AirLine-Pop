@@ -21,6 +21,10 @@ namespace AirlinePop.SingleLine.Unity
         [Tooltip("How many replays pay each day. With the replay coins this caps a day of replaying at about one new level's worth.")]
         [SerializeField, Min(0)] private int paidReplaysPerDay = 8;
 
+        [Header("Hints")]
+        [Tooltip("Free hints each day, shared by every level. A watched ad brings the same number back.")]
+        [SerializeField, Min(0)] private int freeHintsPerDay = 3;
+
         [Header("Storm flights")]
         [Tooltip("Paid on top of the first-clear coins for landing a city's storm flight. Equal to the first-clear coins doubles them.")]
         [SerializeField, Min(0)] private int stormBonusCoins = 80;
@@ -68,6 +72,8 @@ namespace AirlinePop.SingleLine.Unity
         public int StartingCoins => startingCoins;
 
         public int FirstClearCoins => firstClearCoins;
+
+        public int FreeHintsPerDay => freeHintsPerDay;
 
         public int StormBonusCoins => stormBonusCoins;
 

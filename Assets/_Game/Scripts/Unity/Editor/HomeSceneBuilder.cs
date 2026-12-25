@@ -520,6 +520,7 @@ namespace AirlinePop.SingleLine.Unity.EditorTools
 
             SettingsPanelView view = holder.gameObject.AddComponent<SettingsPanelView>();
             view.EditorLink(modal, open, close, backdrop, music, sound, haptic);
+            AdsUiBuilder.BuildPrivacyButton(card);
             return view;
         }
 

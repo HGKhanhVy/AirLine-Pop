@@ -31,6 +31,12 @@ namespace AirlinePop.SingleLine.Unity
         [Tooltip("How long the card stays before the next flight opens, unless a tap brings it sooner.")]
         [SerializeField, Min(0.5f)] private float cardSeconds = 2.2f;
 
+        [Tooltip("How long the card stays instead while it offers to double the coins.")]
+        [SerializeField, Min(0.5f)] private float offerSeconds = 4f;
+
+        [Tooltip("Optional. The offer to double the coins for watching an ad.")]
+        [SerializeField] private WinDoubleOffer doubleOffer;
+
         private CatPortraitStage stage;
         [Tooltip("Optional. The route map, for the destination, stamp and postcard on the win card.")]
         [SerializeField] private DestinationCatalogSO destinations;
@@ -152,24 +158,52 @@ namespace AirlinePop.SingleLine.Unity
             Feature(flight.Milestone, arrival);
             panel.Show(flight);
 
-            // The card stays a moment, then the next flight opens; a tap gets there sooner.
-            waited = 0f;
-
-            while (waited < cardSeconds)
-            {
-                waited += Time.unscaledDeltaTime;
-
-                if (waited >= skippableAfter && WasTapped())
-                {
-                    break;
-                }
-
-                yield return null;
-            }
+            yield return HoldCard(flight.Coins);
 
             pending = null;
             CloseCard();
             GameplayEvents.RequestNextLevel();
+        }
+
+        /// <summary>
+        /// The card stays a moment, then the next flight opens; a tap gets there sooner. With
+        /// an offer on it the card stays longer, waits out the ad, and then stays a moment
+        /// more so the doubled coins can be seen.
+        /// </summary>
+        private IEnumerator HoldCard(int coins)
+        {
+            bool isOffered = doubleOffer != null && doubleOffer.TryOffer(coins);
+            float seconds = isOffered ? offerSeconds : cardSeconds;
+            float waited = 0f;
+
+            while (waited < seconds)
+            {
+                yield return null;
+
+                if (isOffered && doubleOffer.IsWatching)
+                {
+                    continue;
+                }
+
+                waited += Time.unscaledDeltaTime;
+
+                if (isOffered && doubleOffer.TryTakeTotal(out int total))
+                {
+                    panel.CountTo(total);
+                    seconds = cardSeconds;
+                    waited = 0f;
+                }
+
+                if (waited >= skippableAfter && WasTapped() && !IsTapOnOffer())
+                {
+                    break;
+                }
+            }
+        }
+
+        private bool IsTapOnOffer()
+        {
+            return doubleOffer != null && doubleOffer.Covers(Pointer.current.position.ReadValue());
         }
 
         /// <summary>The cat the card shows: His Majesty after a VIP flight, the newcomer when one arrives, else the companion.</summary>
@@ -279,6 +313,10 @@ namespace AirlinePop.SingleLine.Unity
 
         private void CloseCard()
         {
+            if (doubleOffer != null)
+            {
+                doubleOffer.Withdraw();
+            }
 
             if (panel.isActiveAndEnabled)
             {
@@ -315,6 +353,11 @@ namespace AirlinePop.SingleLine.Unity
         {
             panel = linkedPanel;
             pause = linkedPause;
+        }
+
+        public void EditorLinkOffer(WinDoubleOffer linkedOffer)
+        {
+            doubleOffer = linkedOffer;
         }
 #endif
     }

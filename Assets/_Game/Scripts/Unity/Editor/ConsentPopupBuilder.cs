@@ -10,8 +10,8 @@ namespace AirlinePop.SingleLine.Unity.EditorTools
     /// <summary>
     /// Rebuilds the privacy popup on the boot splash in the AirLine Pop kit: a cream card with
     /// Captain Bơ standing on its top edge, plain-words facts about the player's data, the
-    /// policy link and one Agree button. The game shows no ads yet, so the personalized ads
-    /// switch is left out. The popup's behaviour lives in <see cref="ConsentPopup"/>. Safe to
+    /// policy link and one Agree button. There is no personalized ads
+    /// switch: Google's own consent form asks that, where it is required (<see cref="AdConsent"/>). The popup's behaviour lives in <see cref="ConsentPopup"/>. Safe to
     /// rerun.
     /// </summary>
     public static class ConsentPopupBuilder

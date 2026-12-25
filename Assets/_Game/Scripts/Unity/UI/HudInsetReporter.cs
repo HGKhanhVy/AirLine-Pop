@@ -34,6 +34,12 @@ namespace AirlinePop.SingleLine.Unity
             isPending = false;
         }
 
+        /// <summary>For whoever moves a bar without resizing the screen.</summary>
+        public void Refresh()
+        {
+            MarkDirty();
+        }
+
         private void OnRectTransformDimensionsChange()
         {
             if (isActiveAndEnabled)

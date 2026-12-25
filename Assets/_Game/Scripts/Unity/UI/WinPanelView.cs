@@ -81,6 +81,13 @@ namespace AirlinePop.SingleLine.Unity
             }
         }
 
+        /// <summary>Climbs from the coins on show to a new total, such as after doubling them.</summary>
+        public void CountTo(int total)
+        {
+            count?.Kill();
+            count = DOTween.To(() => shown, SetShown, total, countDuration).SetEase(Ease.OutCubic).SetUpdate(true);
+        }
+
         public void Hide()
         {
             count?.Kill();
